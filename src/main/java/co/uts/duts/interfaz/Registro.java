@@ -29,7 +29,18 @@ public class Registro extends javax.swing.JFrame {
         etiquetaContrasena = new javax.swing.JLabel();
         campoContrasena = new javax.swing.JPasswordField();
         etiquetaCarrera = new javax.swing.JLabel();
-        campoCarrera = new javax.swing.JComboBox<>(new String[] {"Tecnología", "Ingeniería"});
+        campoCarrera = new javax.swing.JComboBox<>(new String[] {
+            "Tecnología en Desarrollo de Sistemas Informáticos",
+            "Tecnología en Gestión Empresarial",
+            "Tecnología en Producción Industrial",
+            "Tecnología en Gestión de Sistemas de Telecomunicaciones",
+            "Tecnología en Implementación de Sistemas Electrónicos Industriales",
+            "Ingeniería de Sistemas",
+            "Ingeniería Industrial",
+            "Ingeniería Electrónica",
+            "Ingeniería Ambiental",
+            "Ingeniería Electromecánica"
+        });
         etiquetaSemestre = new javax.swing.JLabel();
         campoSemestre = new javax.swing.JComboBox<>();
         botonRegistrar = new javax.swing.JButton();
@@ -49,7 +60,7 @@ public class Registro extends javax.swing.JFrame {
         etiquetaCorreo.setText("Correo electrónico");
 
         etiquetaContrasena.setText("Contraseña");
-        etiquetaCarrera.setText("Carrera");
+        etiquetaCarrera.setText("Programa académico");
         etiquetaSemestre.setText("Semestre");
         actualizarSemestres();
         campoCarrera.addActionListener(evt -> actualizarSemestres());
@@ -150,7 +161,8 @@ public class Registro extends javax.swing.JFrame {
 
     private void actualizarSemestres() {
         campoSemestre.removeAllItems();
-        int primero = "Tecnología".equals(campoCarrera.getSelectedItem()) ? 1 : 7;
+        String programa = (String) campoCarrera.getSelectedItem();
+        int primero = programa != null && programa.startsWith("Tecnología en ") ? 1 : 7;
         int ultimo = primero == 1 ? 6 : 10;
         for (int semestre = primero; semestre <= ultimo; semestre++) {
             campoSemestre.addItem(semestre);

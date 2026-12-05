@@ -33,8 +33,8 @@ public class EstudianteArchivoRepository {
 
     public synchronized void registrar(String nombre, String codigo, String correo, String contrasena,
             String carrera, int semestre) throws IOException {
-        boolean carreraTecnologica = "Tecnología".equals(carrera);
-        boolean carreraIngenieria = "Ingeniería".equals(carrera);
+        boolean carreraTecnologica = carrera != null && carrera.startsWith("Tecnología en ");
+        boolean carreraIngenieria = carrera != null && carrera.startsWith("Ingeniería ");
         if (!((carrera == null || carrera.isBlank()) && semestre == 0)
                 && ((!carreraTecnologica && !carreraIngenieria)
                 || (carreraTecnologica && (semestre < 1 || semestre > 6))
