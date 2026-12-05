@@ -29,6 +29,7 @@ import javax.swing.JTextField;
 
 /** Estructura común para los menús de cada rol y sus funciones compartidas. */
 abstract class MenuRol extends JFrame {
+    private static final Color COLOR_FONDO = new Color(245, 247, 242);
     private final Usuario usuario;
     private final ServicioDuts servicioDuts = new ServicioDuts();
 
@@ -42,7 +43,7 @@ abstract class MenuRol extends JFrame {
         panelBotones.setLayout(new GridLayout(opciones.length + 1, 1, 10, 10));
         for (String opcion : opciones) {
             JButton boton = new JButton(opcion);
-            boton.setBackground(Color.WHITE);
+            boton.setBackground(COLOR_FONDO);
             boton.setForeground(Color.BLACK);
             boton.addActionListener(event -> abrirOpcion(opcion));
             panelBotones.add(boton);
@@ -60,11 +61,13 @@ abstract class MenuRol extends JFrame {
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
+        getContentPane().setBackground(COLOR_FONDO);
         etiquetaEncabezado.setFont(new java.awt.Font("SansSerif", java.awt.Font.BOLD, 22));
         etiquetaEncabezado.setForeground(new Color(52, 83, 31));
         panelBotones.setBorder(BorderFactory.createEmptyBorder(22, 70, 22, 70));
-        botonCerrarSesion.setBackground(Color.WHITE);
+        botonCerrarSesion.setBackground(COLOR_FONDO);
         botonCerrarSesion.setForeground(Color.BLACK);
+        panelBotones.setBackground(COLOR_FONDO);
         add(etiquetaEncabezado, BorderLayout.NORTH);
         add(panelBotones, BorderLayout.CENTER);
     }
@@ -124,6 +127,14 @@ abstract class MenuRol extends JFrame {
         panel.add(nombre);
         panel.add(new JLabel("Correo:"));
         panel.add(correo);
+        if (usuario instanceof Estudiante) {
+            Estudiante estudiante = (Estudiante) usuario;
+            panel.add(new JLabel("Carrera:"));
+            panel.add(new JLabel(estudiante.getCarrera().isBlank() ? "No especificada" : estudiante.getCarrera()));
+            panel.add(new JLabel("Semestre:"));
+            panel.add(new JLabel(estudiante.getSemestre() == 0 ? "No especificado"
+                    : Integer.toString(estudiante.getSemestre())));
+        }
 
         int opcion = JOptionPane.showConfirmDialog(this, panel, "Mi perfil",
                 JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);

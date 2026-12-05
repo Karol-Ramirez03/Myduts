@@ -24,6 +24,7 @@ import javax.swing.JComboBox;
 
 /** Lista eventos finalizados y permite que el estudiante los califique una vez. */
 public class CalificacionEventosVentana extends JDialog {
+    private static final Color COLOR_FONDO = new Color(245, 247, 242);
     private final Usuario estudiante;
     private final ServicioCalificaciones servicio = new ServicioCalificaciones();
 
@@ -53,10 +54,13 @@ public class CalificacionEventosVentana extends JDialog {
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setSize(640, 480);
         setLayout(new BorderLayout(8, 8));
+        getContentPane().setBackground(COLOR_FONDO);
+        panelAcciones.setBackground(COLOR_FONDO);
+        scrollEventos.getViewport().setBackground(COLOR_FONDO);
         etiquetaTitulo.setFont(new java.awt.Font("SansSerif", java.awt.Font.BOLD, 21));
         etiquetaTitulo.setForeground(new Color(52, 83, 31));
         etiquetaTitulo.setBorder(BorderFactory.createEmptyBorder(12, 12, 4, 12));
-        panelEventos.setBackground(new Color(245, 247, 242));
+        panelEventos.setBackground(COLOR_FONDO);
         panelEventos.setBorder(BorderFactory.createEmptyBorder(12, 14, 12, 14));
         botonCerrar.setBackground(new Color(52, 83, 31));
         botonCerrar.setForeground(Color.WHITE);
@@ -90,7 +94,7 @@ public class CalificacionEventosVentana extends JDialog {
                 JButton tarjeta = new JButton("<html><div style='width:500px;padding:8px'><b>"
                         + escaparHtml(evento.getTitulo()) + "</b><br>Califica tu experiencia del evento</div></html>");
                 tarjeta.setHorizontalAlignment(JButton.LEFT);
-                tarjeta.setBackground(Color.WHITE);
+                tarjeta.setBackground(COLOR_FONDO);
                 tarjeta.setFocusPainted(false);
                 tarjeta.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
                 tarjeta.setBorder(BorderFactory.createCompoundBorder(

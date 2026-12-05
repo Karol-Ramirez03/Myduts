@@ -29,6 +29,7 @@ import javax.swing.JTextField;
 
 /** Administración de novedades en TXT, preparada como formulario editable de NetBeans. */
 public class AdminNovedades extends javax.swing.JFrame {
+    private static final Color COLOR_FONDO = new Color(245, 247, 242);
     private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
     private final JFrame menuAnterior;
     private final Usuario administrador;
@@ -42,10 +43,13 @@ public class AdminNovedades extends javax.swing.JFrame {
         this.administrador = administrador;
         initComponents();
         setTitle("MyDUTS - Novedades y eventos");
+        getContentPane().setBackground(COLOR_FONDO);
+        scrollNovedades.getViewport().setBackground(COLOR_FONDO);
         panelTarjetas.setLayout(new BoxLayout(panelTarjetas, BoxLayout.Y_AXIS));
-        panelTarjetas.setBackground(new Color(245, 247, 242));
+        panelTarjetas.setBackground(COLOR_FONDO);
         panelTarjetas.setBorder(BorderFactory.createEmptyBorder(12, 14, 12, 14));
         scrollNovedades.setViewportView(panelTarjetas);
+        scrollNovedades.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         setLocationRelativeTo(menuAnterior);
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         addWindowListener(new WindowAdapter() {
@@ -77,7 +81,7 @@ public class AdminNovedades extends javax.swing.JFrame {
         botonCrear.setFont(new java.awt.Font("SansSerif", 1, 14));
         botonCrear.setBackground(new java.awt.Color(52, 83, 31));
         botonCrear.setForeground(java.awt.Color.WHITE);
-        botonCrear.setText("+ Crear novedad");
+        botonCrear.setText("Crear novedad");
         botonCrear.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 botonCrearActionPerformed(evt);
@@ -157,23 +161,23 @@ public class AdminNovedades extends javax.swing.JFrame {
     }
 
     private JButton crearTarjeta(Novedad novedad) {
-        String texto = "<html><div style='width:560px;padding:8px'><span style='font-size:16px'><b>"
+        String texto = "<html><div style='width:480px;padding:6px'><span style='font-size:15px'><b>"
                 + escaparHtml(novedad.getTitulo()) + "</b></span><br><span style='color:#34531F'><b>"
                 + novedad.getDutsRecompensa() + " DUTS</b></span><br>" + escaparHtml(novedad.getDescripcion())
                 + "<br><span style='color:#666666'>" + novedad.getFechaInicio().format(FORMATO_FECHA)
                 + " – " + novedad.getFechaFin().format(FORMATO_FECHA) + "</span></div></html>";
         JButton tarjeta = new JButton(texto);
         tarjeta.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        tarjeta.setBackground(Color.WHITE);
+        tarjeta.setBackground(COLOR_FONDO);
         tarjeta.setForeground(new Color(45, 55, 42));
-        tarjeta.setFont(new java.awt.Font("SansSerif", 0, 14));
+        tarjeta.setFont(new java.awt.Font("SansSerif", 0, 13));
         tarjeta.setFocusPainted(false);
         tarjeta.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         tarjeta.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(205, 216, 198), 1, true),
                 BorderFactory.createEmptyBorder(8, 12, 8, 12)));
         tarjeta.setAlignmentX(LEFT_ALIGNMENT);
-        tarjeta.setMaximumSize(new Dimension(Integer.MAX_VALUE, 118));
+        tarjeta.setMaximumSize(new Dimension(530, 108));
         tarjeta.addActionListener(event -> mostrarAcciones(novedad));
         return tarjeta;
     }

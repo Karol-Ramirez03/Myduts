@@ -28,10 +28,23 @@ public class EstudianteArchivoRepository {
     /** Registra un estudiante nuevo en datos-texto/estudiantes.txt. */
     public synchronized void registrar(String nombre, String codigo, String correo, String contrasena)
             throws IOException {
+        registrar(nombre, codigo, correo, contrasena, "", 0);
+    }
+
+    public synchronized void registrar(String nombre, String codigo, String correo, String contrasena,
+            String carrera, int semestre) throws IOException {
+        boolean carreraTecnologica = "Tecnología".equals(carrera);
+        boolean carreraIngenieria = "Ingeniería".equals(carrera);
+        if (!((carrera == null || carrera.isBlank()) && semestre == 0)
+                && ((!carreraTecnologica && !carreraIngenieria)
+                || (carreraTecnologica && (semestre < 1 || semestre > 6))
+                || (carreraIngenieria && (semestre < 7 || semestre > 10)))) {
+            throw new IllegalArgumentException("Selecciona una carrera y un semestre válido para esa carrera.");
+        }
         if (existeCorreoOCodigo(correo, codigo)) {
             throw new IllegalArgumentException("El correo o código ya están registrados.");
         }
-        Estudiante estudiante = new Estudiante(nombre, codigo, correo, contrasena);
+        Estudiante estudiante = new Estudiante(nombre, codigo, correo, contrasena, carrera, semestre);
         estudiante.setId(siguienteId());
         agregarLinea(aLinea(estudiante));
         try {
@@ -245,17 +258,20 @@ public class EstudianteArchivoRepository {
                 : LocalDateTime.now().format(FORMATO_FECHA);
         String foto = usuario instanceof Estudiante ? ((Estudiante) usuario).getRutaFoto() : null;
 
+        String carrera = usuario instanceof Estudiante ? ((Estudiante) usuario).getCarrera() : "";
+        int semestre = usuario instanceof Estudiante ? ((Estudiante) usuario).getSemestre() : 0;
         return usuario.getId() + ";" + codificar(usuario.getCodigo()) + ";"
                 + codificar(usuario.getNombre()) + ";" + codificar(usuario.getCorreo()) + ";"
                 + codificar(usuario.getContrasena()) + ";" + usuario.isActivo() + ";" + fecha + ";"
                 + codificar(foto == null ? "" : foto) + ";" + cuenta.getSaldoDuts() + ";"
                 + cuenta.getDutsAcumulados() + ";" + cuenta.getSaldoMinimoAlerta() + ";"
-                + codificar(cuenta.getPin() == null ? "" : cuenta.getPin()) + ";" + usuario.getRol();
+                + codificar(cuenta.getPin() == null ? "" : cuenta.getPin()) + ";" + usuario.getRol()
+                + ";" + codificar(carrera) + ";" + semestre;
     }
 
     private Usuario desdeLinea(String linea) throws IOException {
         String[] datos = linea.split(";", -1);
-        if (datos.length != 13) {
+        if (datos.length != 13 && datos.length != 15) {
             throw new IOException("Registro inválido en " + ARCHIVO + ".");
         }
         try {
@@ -274,8 +290,10 @@ public class EstudianteArchivoRepository {
             if ("ADMIN".equals(datos[12])) {
                 return new Administrador(id, nombre, codigo, correo, contrasena, activo, fecha);
             }
+            String carrera = datos.length == 15 ? decodificar(datos[13]) : "";
+            int semestre = datos.length == 15 ? Integer.parseInt(datos[14]) : 0;
             return new Estudiante(id, nombre, codigo, correo, contrasena, activo, fecha,
-                    foto.isEmpty() ? null : foto, cuenta);
+                    foto.isEmpty() ? null : foto, cuenta, carrera, semestre);
         } catch (RuntimeException ex) {
             throw new IOException("No se pudo leer un registro de " + ARCHIVO + ".", ex);
         }

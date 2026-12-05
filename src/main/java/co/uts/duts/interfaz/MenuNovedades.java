@@ -5,6 +5,7 @@ import javax.swing.JFrame;
 
 /** Submenú de novedades del estudiante. Diseñado como formulario de NetBeans. */
 public class MenuNovedades extends javax.swing.JFrame {
+    private static final java.awt.Color COLOR_FONDO = new java.awt.Color(245, 247, 242);
     private final JFrame pantallaAnterior;
     private final Usuario estudiante;
 
@@ -33,13 +34,14 @@ public class MenuNovedades extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("MyDUTS - Novedades");
+        getContentPane().setBackground(COLOR_FONDO);
 
         etiquetaTitulo.setFont(new java.awt.Font("SansSerif", 1, 25));
         etiquetaTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         etiquetaTitulo.setForeground(new java.awt.Color(52, 83, 31));
         etiquetaTitulo.setText("Novedades y eventos");
 
-        botonVerNovedades.setBackground(java.awt.Color.WHITE);
+        botonVerNovedades.setBackground(COLOR_FONDO);
         botonVerNovedades.setFont(new java.awt.Font("SansSerif", 1, 16));
         botonVerNovedades.setForeground(java.awt.Color.BLACK);
         botonVerNovedades.setText("Ver novedades");
@@ -49,7 +51,7 @@ public class MenuNovedades extends javax.swing.JFrame {
             }
         });
 
-        botonMisEventos.setBackground(java.awt.Color.WHITE);
+        botonMisEventos.setBackground(COLOR_FONDO);
         botonMisEventos.setFont(new java.awt.Font("SansSerif", 1, 16));
         botonMisEventos.setForeground(java.awt.Color.BLACK);
         botonMisEventos.setText("Mis eventos");
@@ -60,7 +62,7 @@ public class MenuNovedades extends javax.swing.JFrame {
         });
 
         botonCerrar.setText("Cerrar");
-        botonCerrar.setBackground(java.awt.Color.WHITE);
+        botonCerrar.setBackground(COLOR_FONDO);
         botonCerrar.setForeground(java.awt.Color.BLACK);
         botonCerrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

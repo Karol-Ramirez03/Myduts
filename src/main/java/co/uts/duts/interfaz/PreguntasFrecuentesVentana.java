@@ -23,6 +23,7 @@ import javax.swing.JTextArea;
 
 /** Vista de preguntas frecuentes y captura de nuevas preguntas para el administrador. */
 public class PreguntasFrecuentesVentana extends JDialog {
+    private static final Color COLOR_FONDO = new Color(245, 247, 242);
     private final Usuario usuario;
     private final PreguntaFrecuenteArchivoRepository repositorio = new PreguntaFrecuenteArchivoRepository();
 
@@ -53,11 +54,15 @@ public class PreguntasFrecuentesVentana extends JDialog {
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setSize(620, 500);
         setLayout(new BorderLayout(10, 10));
+        getContentPane().setBackground(COLOR_FONDO);
+        panelAcciones.setBackground(COLOR_FONDO);
+        scrollPreguntas.getViewport().setBackground(COLOR_FONDO);
+        scrollPreguntas.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         etiquetaTitulo.setFont(new java.awt.Font("SansSerif", java.awt.Font.BOLD, 22));
         etiquetaTitulo.setForeground(new Color(52, 83, 31));
         etiquetaTitulo.setBorder(BorderFactory.createEmptyBorder(12, 12, 4, 12));
         lista.setBorder(BorderFactory.createEmptyBorder(12, 14, 12, 14));
-        lista.setBackground(new Color(245, 247, 242));
+        lista.setBackground(COLOR_FONDO);
         botonAgregar.setBackground(new Color(52, 83, 31));
         botonAgregar.setForeground(Color.WHITE);
         botonAgregar.setVisible("ADMIN".equals(usuario.getRol()));
@@ -122,18 +127,18 @@ public class PreguntasFrecuentesVentana extends JDialog {
                 lista.add(vacio);
             } else {
                 for (PreguntaFrecuente pregunta : preguntas) {
-                    JButton boton = new JButton("<html><div style='width:480px;padding:6px'><b>"
+                    JButton boton = new JButton("<html><div style='width:400px;padding:5px'><b>"
                             + escaparHtml(pregunta.getPregunta()) + "</b><br><span style='color:#52713e'>"
                             + "Presiona para ver la respuesta</span></div></html>");
                     boton.setHorizontalAlignment(JButton.LEFT);
-                    boton.setBackground(Color.WHITE);
+                    boton.setBackground(COLOR_FONDO);
                     boton.setFocusPainted(false);
                     boton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
                     boton.setBorder(BorderFactory.createCompoundBorder(
                             BorderFactory.createLineBorder(new Color(205, 216, 198), 1, true),
                             BorderFactory.createEmptyBorder(8, 12, 8, 12)));
                     boton.setAlignmentX(LEFT_ALIGNMENT);
-                    boton.setMaximumSize(new Dimension(Integer.MAX_VALUE, 70));
+                    boton.setMaximumSize(new Dimension(450, 64));
                     boton.addActionListener(event -> mostrarRespuesta(pregunta));
                     lista.add(boton);
                     lista.add(Box.createVerticalStrut(10));

@@ -24,6 +24,7 @@ public class PantallaInicial extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("DUTS - Bienvenido");
+        getContentPane().setBackground(new Color(245, 247, 242));
 
         etiquetaTitulo.setFont(new java.awt.Font("SansSerif", 1, 30)); // NOI18N
         etiquetaTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);

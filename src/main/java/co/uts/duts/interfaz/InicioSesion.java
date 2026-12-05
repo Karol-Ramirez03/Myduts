@@ -29,6 +29,7 @@ public class InicioSesion extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("DUTS - Inicio de sesión");
+        getContentPane().setBackground(new java.awt.Color(245, 247, 242));
 
         etiquetaTitulo.setFont(new java.awt.Font("SansSerif", 1, 24)); // NOI18N
         etiquetaTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);

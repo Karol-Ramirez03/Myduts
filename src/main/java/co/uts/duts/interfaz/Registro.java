@@ -28,10 +28,15 @@ public class Registro extends javax.swing.JFrame {
         campoCorreo = new javax.swing.JTextField();
         etiquetaContrasena = new javax.swing.JLabel();
         campoContrasena = new javax.swing.JPasswordField();
+        etiquetaCarrera = new javax.swing.JLabel();
+        campoCarrera = new javax.swing.JComboBox<>(new String[] {"Tecnología", "Ingeniería"});
+        etiquetaSemestre = new javax.swing.JLabel();
+        campoSemestre = new javax.swing.JComboBox<>();
         botonRegistrar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("DUTS - Registro de estudiante");
+        getContentPane().setBackground(new java.awt.Color(245, 247, 242));
 
         etiquetaTitulo.setFont(new java.awt.Font("SansSerif", 1, 24)); // NOI18N
         etiquetaTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -44,6 +49,10 @@ public class Registro extends javax.swing.JFrame {
         etiquetaCorreo.setText("Correo electrónico");
 
         etiquetaContrasena.setText("Contraseña");
+        etiquetaCarrera.setText("Carrera");
+        etiquetaSemestre.setText("Semestre");
+        actualizarSemestres();
+        campoCarrera.addActionListener(evt -> actualizarSemestres());
 
         botonRegistrar.setBackground(new java.awt.Color(52, 83, 31));
         botonRegistrar.setForeground(new java.awt.Color(255, 255, 255));
@@ -66,6 +75,10 @@ public class Registro extends javax.swing.JFrame {
                     .add(campoCorreo)
                     .add(etiquetaContrasena)
                     .add(campoContrasena)
+                    .add(etiquetaCarrera)
+                    .add(campoCarrera)
+                    .add(etiquetaSemestre)
+                    .add(campoSemestre)
                     .add(botonRegistrar, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .add(45, 45, 45))
         );
@@ -90,6 +103,14 @@ public class Registro extends javax.swing.JFrame {
                 .add(etiquetaContrasena)
                 .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
                 .add(campoContrasena, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 32, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+                .add(12, 12, 12)
+                .add(etiquetaCarrera)
+                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
+                .add(campoCarrera, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 32, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+                .add(12, 12, 12)
+                .add(etiquetaSemestre)
+                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
+                .add(campoSemestre, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 32, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
                 .add(18, 18, 18)
                 .add(botonRegistrar, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 40, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(24, Short.MAX_VALUE))
@@ -103,6 +124,8 @@ public class Registro extends javax.swing.JFrame {
         String codigo = campoCodigo.getText().trim();
         String correo = campoCorreo.getText().trim();
         String contrasena = new String(campoContrasena.getPassword());
+        String carrera = (String) campoCarrera.getSelectedItem();
+        int semestre = (Integer) campoSemestre.getSelectedItem();
         if (nombre.isEmpty() || codigo.isEmpty() || correo.isEmpty() || contrasena.isEmpty()) {
             javax.swing.JOptionPane.showMessageDialog(this, "Completa todos los campos.", "Validación", javax.swing.JOptionPane.WARNING_MESSAGE);
             return;
@@ -117,7 +140,7 @@ public class Registro extends javax.swing.JFrame {
                 javax.swing.JOptionPane.showMessageDialog(this, "El correo o código ya están registrados.", "Registro duplicado", javax.swing.JOptionPane.ERROR_MESSAGE);
                 return;
             }
-            repositorio.registrar(nombre, codigo, correo, contrasena);
+            repositorio.registrar(nombre, codigo, correo, contrasena, carrera, semestre);
             javax.swing.JOptionPane.showMessageDialog(this, "Cuenta creada. Ya puedes iniciar sesión.");
             dispose();
         } catch (java.io.IOException | IllegalArgumentException ex) {
@@ -125,14 +148,27 @@ public class Registro extends javax.swing.JFrame {
         }
     }
 
+    private void actualizarSemestres() {
+        campoSemestre.removeAllItems();
+        int primero = "Tecnología".equals(campoCarrera.getSelectedItem()) ? 1 : 7;
+        int ultimo = primero == 1 ? 6 : 10;
+        for (int semestre = primero; semestre <= ultimo; semestre++) {
+            campoSemestre.addItem(semestre);
+        }
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton botonRegistrar;
     private javax.swing.JTextField campoCodigo;
     private javax.swing.JPasswordField campoContrasena;
+    private javax.swing.JComboBox<String> campoCarrera;
+    private javax.swing.JComboBox<Integer> campoSemestre;
     private javax.swing.JTextField campoCorreo;
     private javax.swing.JTextField campoNombre;
     private javax.swing.JLabel etiquetaCodigo;
     private javax.swing.JLabel etiquetaContrasena;
+    private javax.swing.JLabel etiquetaCarrera;
+    private javax.swing.JLabel etiquetaSemestre;
     private javax.swing.JLabel etiquetaCorreo;
     private javax.swing.JLabel etiquetaNombre;
     private javax.swing.JLabel etiquetaTitulo;

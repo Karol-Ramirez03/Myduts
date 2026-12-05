@@ -17,6 +17,7 @@ import javax.swing.JTextArea;
 
 public class LogrosVentana extends JDialog {
     private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final Color COLOR_FONDO = new Color(245, 247, 242);
 
     public static void abrir(JFrame padre, Usuario estudiante) {
         new LogrosVentana(padre, estudiante).setVisible(true);
@@ -40,6 +41,9 @@ public class LogrosVentana extends JDialog {
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setSize(560, 430);
         setLayout(new BorderLayout(8, 8));
+        getContentPane().setBackground(COLOR_FONDO);
+        scrollLogros.getViewport().setBackground(COLOR_FONDO);
+        areaLogros.setBackground(COLOR_FONDO);
         etiquetaTitulo.setForeground(new Color(52, 83, 31));
         etiquetaTitulo.setFont(new java.awt.Font("SansSerif", java.awt.Font.BOLD, 20));
         areaLogros.setEditable(false);

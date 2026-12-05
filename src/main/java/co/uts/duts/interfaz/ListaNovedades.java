@@ -23,6 +23,7 @@ import javax.swing.JPanel;
 
 /** Formulario de NetBeans para las listas de novedades y eventos inscritos. */
 public class ListaNovedades extends javax.swing.JFrame {
+    private static final Color COLOR_FONDO = new Color(245, 247, 242);
     private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
     private final MenuNovedades menuAnterior;
     private final Usuario estudiante;
@@ -36,9 +37,11 @@ public class ListaNovedades extends javax.swing.JFrame {
         this.mostrarInscripciones = mostrarInscripciones;
         initComponents();
         setTitle(mostrarInscripciones ? "MyDUTS - Mis eventos" : "MyDUTS - Ver novedades");
+        getContentPane().setBackground(COLOR_FONDO);
+        scrollNovedades.getViewport().setBackground(COLOR_FONDO);
         etiquetaTitulo.setText(mostrarInscripciones ? "Mis eventos" : "Novedades disponibles");
         panelTarjetas.setLayout(new BoxLayout(panelTarjetas, BoxLayout.Y_AXIS));
-        panelTarjetas.setBackground(new Color(245, 247, 242));
+        panelTarjetas.setBackground(COLOR_FONDO);
         panelTarjetas.setBorder(BorderFactory.createEmptyBorder(12, 14, 12, 14));
         scrollNovedades.setViewportView(panelTarjetas);
         setLocationRelativeTo(menuAnterior);
@@ -69,7 +72,7 @@ public class ListaNovedades extends javax.swing.JFrame {
         etiquetaTitulo.setText("Novedades disponibles");
 
         botonVolver.setText("Volver");
-        botonVolver.setBackground(Color.WHITE);
+        botonVolver.setBackground(COLOR_FONDO);
         botonVolver.setForeground(Color.BLACK);
         botonVolver.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -145,7 +148,7 @@ public class ListaNovedades extends javax.swing.JFrame {
                 + " DUTS</b></span><br><span>" + escaparHtml(novedad.getDescripcion())
                 + "</span><br><span style='color:#666666'>" + fechas + "</span></div></html>");
         tarjeta.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        tarjeta.setBackground(Color.WHITE);
+        tarjeta.setBackground(COLOR_FONDO);
         tarjeta.setForeground(new Color(45, 55, 42));
         tarjeta.setFont(new java.awt.Font("SansSerif", 0, 14));
         tarjeta.setFocusPainted(false);

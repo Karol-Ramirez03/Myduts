@@ -19,22 +19,38 @@ import java.util.List;
 public class Estudiante extends Usuario {
     private LocalDateTime fechaRegistro;
     private String rutaFoto;
+    private String carrera;
+    private int semestre;
     private final Cuenta cuenta;
 
     /** Estudiante leído de la persistencia de texto. */
     public Estudiante(long id, String nombre, String codigo, String correo, String contrasena,
                       boolean activo, LocalDateTime fechaRegistro, String rutaFoto, Cuenta cuenta) {
+        this(id, nombre, codigo, correo, contrasena, activo, fechaRegistro, rutaFoto, cuenta, "", 0);
+    }
+
+    public Estudiante(long id, String nombre, String codigo, String correo, String contrasena,
+                      boolean activo, LocalDateTime fechaRegistro, String rutaFoto, Cuenta cuenta,
+                      String carrera, int semestre) {
         super(id, nombre, codigo, correo, contrasena, activo);
         this.fechaRegistro = fechaRegistro;
         this.rutaFoto = rutaFoto;
         this.cuenta = cuenta != null ? cuenta : new Cuenta();
         this.cuenta.setIdPropietario(id);
+        this.carrera = carrera == null ? "" : carrera;
+        this.semestre = semestre;
     }
 
     /** Crea un estudiante nuevo. */
     public Estudiante(String nombre, String codigo, String correo, String contrasena) {
         this(0, nombre, codigo, correo, contrasena, true, LocalDateTime.now(), null,
                 new Cuenta(2000, 2000, Cuenta.SALDO_MINIMO_POR_DEFECTO, null));
+    }
+
+    public Estudiante(String nombre, String codigo, String correo, String contrasena,
+                      String carrera, int semestre) {
+        this(0, nombre, codigo, correo, contrasena, true, LocalDateTime.now(), null,
+                new Cuenta(2000, 2000, Cuenta.SALDO_MINIMO_POR_DEFECTO, null), carrera, semestre);
     }
 
     @Override
@@ -106,4 +122,6 @@ public class Estudiante extends Usuario {
     public LocalDateTime getFechaRegistro() { return fechaRegistro; }
     public String getRutaFoto() { return rutaFoto; }
     public void setRutaFoto(String rutaFoto) { this.rutaFoto = rutaFoto; }
+    public String getCarrera() { return carrera; }
+    public int getSemestre() { return semestre; }
 }

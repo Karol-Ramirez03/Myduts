@@ -18,6 +18,7 @@ import javax.swing.JTextField;
 import javax.swing.JPasswordField;
 
 public class UsuariosAdministracionVentana extends JDialog {
+    private static final Color COLOR_FONDO = new Color(245, 247, 242);
     private final Usuario administrador;
     private final EstudianteArchivoRepository repositorio = new EstudianteArchivoRepository();
 
@@ -47,12 +48,17 @@ public class UsuariosAdministracionVentana extends JDialog {
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setSize(660, 450);
         setLayout(new java.awt.BorderLayout(8, 8));
+        getContentPane().setBackground(COLOR_FONDO);
+        panelAcciones.setBackground(COLOR_FONDO);
+        scrollUsuarios.setBorder(javax.swing.BorderFactory.createEmptyBorder());
+        scrollUsuarios.getViewport().setBackground(COLOR_FONDO);
 
         etiquetaTitulo.setFont(new Font("SansSerif", Font.BOLD, 22));
         etiquetaTitulo.setForeground(new Color(52, 83, 31));
         etiquetaTitulo.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 10, 4, 10));
         areaUsuarios.setEditable(false);
         areaUsuarios.setFont(new Font("Monospaced", Font.PLAIN, 12));
+        areaUsuarios.setBackground(COLOR_FONDO);
 
         botonCrearAdministrador.setBackground(new Color(52, 83, 31));
         botonCrearAdministrador.setForeground(Color.WHITE);
@@ -106,6 +112,7 @@ public class UsuariosAdministracionVentana extends JDialog {
         JTextField correo = new JTextField();
         JPasswordField contrasena = new JPasswordField();
         JPanel formulario = new JPanel(new GridLayout(0, 2, 8, 8));
+        formulario.setBackground(COLOR_FONDO);
         formulario.add(new JLabel("Nombre completo:")); formulario.add(nombre);
         formulario.add(new JLabel("Código de administrador:")); formulario.add(codigo);
         formulario.add(new JLabel("Correo:")); formulario.add(correo);
